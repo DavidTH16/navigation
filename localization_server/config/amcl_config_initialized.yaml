@@ -1,0 +1,64 @@
+amcl:
+  ros__parameters:
+    use_sim_time: true
+
+    # Motion model
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"
+
+    # Coordinate frames
+    base_frame_id: "base_footprint"
+    global_frame_id: "map"
+    odom_frame_id: "odom"
+    tf_broadcast: true
+    transform_tolerance: 1.0
+
+    # Laser configuration
+    scan_topic: "/scan"
+    laser_model_type: "likelihood_field"
+    laser_likelihood_max_dist: 2.0
+    laser_max_range: 100.0
+    laser_min_range: -1.0
+    max_beams: 60
+
+    # Particle filter
+    max_particles: 80000  # normal values 8000
+    min_particles: 2000   # 200
+    pf_err: 0.05
+    pf_z: 0.99
+    resample_interval: 1
+
+    # Sensor model
+    sigma_hit: 0.2
+    lambda_short: 0.1
+    z_hit: 0.5
+    z_max: 0.05
+    z_rand: 0.5
+    z_short: 0.05
+
+    # Beam skipping
+    do_beamskip: false
+    beam_skip_distance: 0.5
+    beam_skip_error_threshold: 0.9
+    beam_skip_threshold: 0.3
+
+    # Pose updates
+    update_min_a: 0.2
+    update_min_d: 0.25
+    save_pose_rate: 0.5
+
+    # Recovery
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+
+    # Initial pose in the map
+    set_initial_pose: true
+    initial_pose:
+      x: -4.44264
+      y: 2.32243
+      z: 0.0
+      yaw: 0.328028
